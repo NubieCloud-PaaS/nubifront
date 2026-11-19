@@ -16,7 +16,7 @@ Mais soyons honnetes : la plupart des equipes qui se lancent sur K8s sous-estime
 
 Pour deployer une simple application Node.js sur Kubernetes, il faut maitriser les Pods, Deployments, Services, Ingress, ConfigMaps, Secrets, Persistent Volumes, RBAC, Helm Charts, cert-manager, Ingress Controllers... La liste est longue.
 
-Voici a quoi ressemble un deploiement K8s **minimal** pour une seule app :
+Voici a quoi ressemble un deploiement K8s **minimaliste** pour une seule app :
 
 ```yaml
 # deployment.yaml — 80+ lignes pour UNE application
