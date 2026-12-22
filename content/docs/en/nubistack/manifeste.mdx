@@ -130,6 +130,7 @@ A **managed** database or message broker: the platform provisions it, generates 
 | `enableBackups` | `false` | Automatic backups |
 | `additionalDatabases` | — | **PostgreSQL only.** Extra databases (`{ name, user }`) |
 | `extensions` | — | **PostgreSQL only.** E.g. `[postgis, pgvector]` |
+| `exposeManagement` | `false` | **RabbitMQ only.** Exposes the management console on a public HTTPS URL (see [below](#the-rabbitmq-management-console)) |
 
 ```yaml
 databases:
@@ -145,9 +146,54 @@ databases:
   - name: cache
     type: redis
     resources: { cpu: 0.25, memory: 0.5 }
+
+  - name: bus
+    type: rabbitmq
+    exposeManagement: true
 ```
 
 > ℹ️ **You never write the credentials.** They are generated at provisioning time and injected into your services through `fromDatabase`. See [Managed services](/en/docs/services-manages/reference).
+
+### The RabbitMQ management console
+
+`exposeManagement` only exists for `type: rabbitmq`. Set to `true` on a brick, it exposes its management interface (port 15672) on a public HTTPS URL — on top of the internal AMQP connection, which is unchanged. Setting it on any other database type is **rejected** at validation time (`exposeManagement is only valid for rabbitmq`).
+
+```yaml
+databases:
+  - name: bus
+    type: rabbitmq
+    exposeManagement: true
+    resources: { cpu: 0.25, memory: 0.5 }
+```
+
+> ⚠️ **This is a decision made the first time the brick is deployed.** Adding or removing `exposeManagement` in the manifest of a stack that's **already live** is not picked up — a managed brick, once `live`, is not replayed by manifest updates. To turn the console on or off for an existing brick, use its deployment's detail page, just like for any managed service (see [Managed services — RabbitMQ](/en/docs/services-manages/reference#rabbitmq)).
+
+#### Reading the credentials back
+
+A stack deploys and updates **in the background**: nothing guarantees you're watching the screen the moment a brick goes live. The credentials of every managed brick — a database as well as the RabbitMQ console — can therefore be read back at any time:
+
+```
+POST /blueprints/stacks/{id}/bricks/{name}/credentials
+```
+
+```json
+{
+  "brick": "bus",
+  "type": "rabbitmq",
+  "host": "bus",
+  "port": 5672,
+  "username": "app_user",
+  "password": "••••••••",
+  "connection_string": "amqp://app_user:••••••••@bus:5672/",
+  "console_url": "https://YOUR-BUS.apps.nubiecloud.io",
+  "console_username": "nubie_console",
+  "console_password": "••••••••"
+}
+```
+
+`console_url`, `console_username` and `console_password` are only set when `exposeManagement: true`; otherwise they stay `null`, like for any brick that has no console.
+
+> 🔒 Restricted to project **admins**, capped at 10 calls per minute, and every read is logged in the audit trail (the password itself is never written to it).
 
 ---
 
@@ -283,6 +329,7 @@ The **plan** validates the manifest before anything is created. The most frequen
 | `ambiguous env var: multiple forms` | Two forms in the same variable (e.g. `value` **and** `generateValue`) |
 | `dependency cycle detected` | Loop in `dependsOn` / `fromService` |
 | `extensions is only valid for postgres` | `extensions` or `additionalDatabases` on a non-PostgreSQL database |
+| `exposeManagement is only valid for rabbitmq` | `exposeManagement` on a database whose type isn't `rabbitmq` |
 
 ## See also
 

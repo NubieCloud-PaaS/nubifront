@@ -130,6 +130,7 @@ Une base ou un courtier de messages **managé** : la plateforme le provisionne, 
 | `enableBackups` | `false` | Sauvegardes automatiques |
 | `additionalDatabases` | — | **PostgreSQL uniquement.** Bases supplémentaires (`{ name, user }`) |
 | `extensions` | — | **PostgreSQL uniquement.** Ex. `[postgis, pgvector]` |
+| `exposeManagement` | `false` | **RabbitMQ uniquement.** Expose la console d'administration sur une URL publique HTTPS (voir [ci-dessous](#la-console-dadministration-rabbitmq)) |
 
 ```yaml
 databases:
@@ -145,9 +146,54 @@ databases:
   - name: cache
     type: redis
     resources: { cpu: 0.25, memory: 0.5 }
+
+  - name: bus
+    type: rabbitmq
+    exposeManagement: true
 ```
 
 > ℹ️ **Vous n'écrivez jamais les identifiants.** Ils sont générés au provisionnement et injectés dans vos services via `fromDatabase`. Voir [Services managés](/docs/services-manages/reference).
+
+### La console d'administration RabbitMQ
+
+`exposeManagement` n'existe que pour `type: rabbitmq`. Mis à `true` sur une brique, il expose son interface de gestion (port 15672) sur une URL publique en HTTPS — en plus de la connexion AMQP interne, qui ne change pas. Le mettre sous un autre type de base est **refusé** à la validation (`exposeManagement n'est valide que pour rabbitmq`).
+
+```yaml
+databases:
+  - name: bus
+    type: rabbitmq
+    exposeManagement: true
+    resources: { cpu: 0.25, memory: 0.5 }
+```
+
+> ⚠️ **C'est une décision prise au premier déploiement de la brique.** Un `exposeManagement` ajouté ou retiré dans le manifeste d'une stack **déjà en ligne** n'est pas repris — une brique managée, une fois `live`, n'est pas rejouée par les mises à jour du manifeste. Pour activer ou couper la console sur une brique existante, utilisez la fiche de son déploiement, comme pour tout service managé (voir [Services managés — RabbitMQ](/docs/services-manages/reference#rabbitmq)).
+
+#### Relire les identifiants
+
+Une stack se déploie et se met à jour **en tâche de fond** : rien ne garantit que vous êtes devant l'écran au moment où une brique passe en ligne. Les identifiants de chaque brique managée — base de données comme console RabbitMQ — se relisent donc à tout moment :
+
+```
+POST /blueprints/stacks/{id}/bricks/{nom}/credentials
+```
+
+```json
+{
+  "brick": "bus",
+  "type": "rabbitmq",
+  "host": "bus",
+  "port": 5672,
+  "username": "app_user",
+  "password": "••••••••",
+  "connection_string": "amqp://app_user:••••••••@bus:5672/",
+  "console_url": "https://VOTRE-BUS.apps.nubiecloud.io",
+  "console_username": "nubie_console",
+  "console_password": "••••••••"
+}
+```
+
+`console_url`, `console_username` et `console_password` ne sont renseignés que si `exposeManagement: true` ; sinon ils restent `null`, comme pour n'importe quelle brique qui n'a pas de console.
+
+> 🔒 Réservé aux **admins** du projet, limité à 10 appels par minute, et chaque lecture est journalisée dans l'audit (sans jamais y écrire le mot de passe lu).
 
 ---
 
@@ -283,6 +329,7 @@ Le **plan** valide le manifeste avant toute création. Les refus les plus couran
 | `env var ambiguë : formes multiples` | Deux formes dans la même variable (ex. `value` **et** `generateValue`) |
 | `cycle de dépendances détecté` | Boucle dans `dependsOn` / `fromService` |
 | `extensions n'est valide que pour postgres` | `extensions` ou `additionalDatabases` sur une base non PostgreSQL |
+| `exposeManagement n'est valide que pour rabbitmq` | `exposeManagement` sur une base qui n'est pas de type `rabbitmq` |
 
 ## Voir aussi
 
