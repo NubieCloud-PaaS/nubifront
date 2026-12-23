@@ -153,7 +153,21 @@ RABBITMQ_URL=amqp://USER:PASSWORD@INTERNAL_HOST:5672/
 
 The **username** and the **password** are set at deployment time, in the fields provided for that purpose.
 
-RabbitMQ's **management interface** is available on port 15672.
+### The management console
+
+Port **15672** is not open to the Internet: by default, the management interface is only reachable from inside your environment.
+
+Tick **"Expose the management interface on the Internet"** when creating the deployment to give it a **public HTTPS URL**. Nubiecloud then creates a dedicated account — `nubie_console` by default, renameable right below — and shows its password **only once**. The address itself stays readable afterwards on the deployment's detail page, under **Management console**.
+
+| | |
+|---|---|
+| Account rights | Can inspect queues, exchanges and its own vhosts. It can **neither** create users, **nor** read the broker configuration, **nor** see node status. |
+| Account name | Must **differ** from the application user: they are two separate accounts on the broker, and giving them the same name stops RabbitMQ from starting. |
+| AMQP connection | Unchanged — 5672 stays internal. |
+
+> ⚠️ **This choice cannot be changed later.** RabbitMQ only creates its accounts at the broker's **first start**: enabling the console on a broker deployed without it is **refused**, because the password would exist nowhere and the console would be announced with credentials that fail. The service would have to be recreated. The reverse always stays possible: **turning off** a console already in service.
+
+> 💡 In a NubiStack stack, the same thing is declared with `exposeManagement: true` — see [the manifest](/en/docs/nubistack/manifeste#the-rabbitmq-management-console).
 
 ---
 
