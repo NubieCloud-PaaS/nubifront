@@ -15,7 +15,7 @@ databases:            # bases de données managées (optionnel)
   - name: db
     type: postgres
 
-services:             # au moins un service (obligatoire)
+services:             # au moins un service, un modèle ou une base
   - name: api
     type: web
     image: mon-registry/api:1.0
@@ -51,6 +51,7 @@ Un service = une application qui tourne.
 | `dependsOn` | `[]` | Briques (services ou bases) qui doivent être en ligne avant celle-ci. |
 | `resources` | défauts plateforme | `{ cpu, memory, storage }` (voir [Ressources](#ressources)). |
 | `schedule` | — | Expression cron. **Type `cron` uniquement, et obligatoire pour lui.** |
+| `internet` | ouvert | `false` interdit toute connexion sortante. Pour isoler du code non fiable. |
 | `env` | `{}` | Variables d'environnement (voir [`env`](#env--les-cinq-formes)). |
 
 > ⚠️ **`build` ou `image`, jamais les deux, jamais aucun des deux.** C'est ce choix qui détermine si la brique passe par une phase de build.
@@ -86,6 +87,8 @@ Un service = une application qui tourne.
 | `buildFilter` | — | Chemins qui déclenchent un rebuild. Ex. `['api/**', 'shared/**']` |
 | `builderImage` | — | Image de build (méthode `buildpack`) |
 | `buildArgs` | `{}` | Arguments figés **dans l'image** (≠ variables d'exécution) |
+| `onPush` | `deploy` | `deploy` : construire et mettre en ligne ; `build` : construire seulement ; `manual` : ne rien faire |
+| `onTag` | `false` | Applique le même choix à chaque nouveau tag |
 
 ```yaml
 - name: front
@@ -124,7 +127,7 @@ Une base ou un courtier de messages **managé** : la plateforme le provisionne, 
 | Champ | Défaut | Rôle |
 |-------|--------|------|
 | `name` | — | **Obligatoire.** Nom unique, référencé par `fromDatabase`. |
-| `type` | — | **Obligatoire.** `postgres`, `redis`, `mysql`, `mongodb` ou `rabbitmq`. |
+| `type` | — | **Obligatoire.** `postgres`, `redis`, `mysql`, `mongodb`, `rabbitmq` ou `kafka`. |
 | `version` | version par défaut du type | Version à déployer |
 | `resources` | défauts plateforme | `{ cpu, memory, storage }` |
 | `enableBackups` | `false` | Sauvegardes automatiques |
@@ -197,6 +200,64 @@ POST /blueprints/stacks/{id}/bricks/{nom}/credentials
 
 ---
 
+## `templates[]`
+
+Une application prête à l'emploi, comme n8n ou Metabase.
+
+| Champ | Rôle |
+|-------|------|
+| `name` | **Obligatoire.** Nom unique |
+| `app` | **Obligatoire.** `keycloak`, `n8n`, `metabase`, `hasura`, `docuseal`, `openwebui`, `odoo` ou `wordpress` |
+| `database` | Le PostgreSQL de `databases[]` qui garde ses données. Obligatoire, sauf pour `odoo` et `wordpress`, qui ont le leur |
+| `version`, `resources`, `domain` | Facultatifs |
+| `adminEmail` | `odoo` et `wordpress` : adresse de l'administrateur |
+| `language` | `odoo` : langue, par exemple `fr_FR` |
+
+```yaml
+databases:
+  - name: donnees
+    type: postgres
+templates:
+  - name: automatisation
+    app: n8n
+    database: donnees
+```
+
+> ℹ️ `openwebui` demande une base avec `extensions: [pgvector]`. Une fois créé, un modèle se règle sur sa fiche : changer sa ligne ici ne le redéploie pas.
+
+---
+
+## `objectStorage[]`
+
+Un stockage de fichiers S3, créé par Nubiecloud (`managed`) ou déjà à vous (`external`).
+
+```yaml
+objectStorage:
+  - name: fichiers                # créé par Nubiecloud
+  - name: archives                # le vôtre
+    type: external
+    endpoint: https://s3.exemple.com
+    bucket: mes-archives
+    region: eu-west-1             # facultatif
+    accessKeyId: { sync: false }
+    secretAccessKey: { sync: false }
+
+services:
+  - name: api
+    image: mon-registry/api:1.0
+    env:
+      S3_ENDPOINT:   { fromObjectStorage: { name: fichiers, property: endpoint } }
+      S3_BUCKET:     { fromObjectStorage: { name: fichiers, property: bucket } }
+      S3_ACCESS_KEY: { fromObjectStorage: { name: fichiers, property: accessKeyId } }
+      S3_SECRET_KEY: { fromObjectStorage: { name: fichiers, property: secretAccessKey } }
+```
+
+`property` accepte `endpoint`, `endpointHost` (sans `https://`), `region`, `bucket`, `accessKeyId` et `secretAccessKey`.
+
+> ℹ️ Le type `managed` demande l'offre Professionnel ou plus. Le type `external` est ouvert à toutes les offres. Avec `sync: false`, vos clés sont demandées au déploiement et chiffrées.
+
+---
+
 ## Ressources
 
 `resources` s'exprime toujours de la même façon, pour un service comme pour une base :
@@ -245,6 +306,8 @@ Option `scheme` : force le préfixe de l'URL selon votre pilote (par exemple `po
 ```yaml
 DATABASE_URL: { fromDatabase: { name: db, property: connectionString, scheme: postgresql+asyncpg } }
 ```
+
+> ⚠️ **Kafka** n'a pas de `connectionString` : utilisez `host`, `port`, `user` et `password`.
 
 ### 3. Depuis un service voisin — `fromService`
 

@@ -1,0 +1,78 @@
+---
+title: Gérer une application
+description: Variables, domaines, journaux, versions, ressources, ajout d'une base ou d'un stockage, et suppression — depuis la page de l'application.
+---
+
+Dans **Applications**, ouvrez votre application. Tout se règle depuis ses onglets.
+
+| Onglet | Ce que vous y faites |
+|--------|----------------------|
+| **Vue d'ensemble** | Voir l'état des composants, ouvrir l'application, ajouter un service, une base ou un stockage |
+| **Déploiements** | Lancer une construction, revenir à une version, régler les mises à jour automatiques |
+| **Variables** | Ajouter, remplacer ou retirer une variable |
+| **Journaux** | Lire ce qu'écrit chaque composant |
+| **Supervision** | Suivre la santé de l'application |
+| **Données** | Ouvrir la console d'une base |
+| **Domaines** | Brancher votre nom de domaine |
+| **Réglages** | Instances, commandes, vérification de santé, fichiers de configuration, suppression |
+
+## Enregistrer ses modifications
+
+Vos changements ne sont pas appliqués tout de suite. Un bandeau **Modifications non enregistrées** apparaît : cliquez sur **Enregistrer et redéployer** pour les appliquer, ou sur **Annuler**. Seuls les composants modifiés redémarrent, sans coupure.
+
+## Variables
+
+Une variable reliée à une base, à un composant ou au stockage **se met à jour toute seule** : vous n'avez aucun mot de passe à recopier. Les valeurs secrètes sont chiffrées et ne sont jamais réaffichées ; pour en changer une, cliquez sur **Remplacer**.
+
+## Ajouter une base, un service ou un stockage
+
+Depuis la vue d'ensemble :
+
+- **Ajouter une base** : choisissez le type, puis le composant et la variable qui recevront son adresse ;
+- **Ajouter un service** : une image Docker ou un autre dossier du même dépôt ;
+- **Ajouter un stockage de fichiers (S3)** : ses variables sont remplies pour vous.
+
+Rien n'est créé avant d'enregistrer.
+
+## Retrouver les identifiants d'une base
+
+Cliquez sur **Identifiants** à côté de la base. Vous pouvez les relire à tout moment, si vous êtes administrateur du projet.
+
+## Domaines
+
+1. Ajoutez votre domaine, puis enregistrez.
+2. L'écran affiche l'enregistrement à créer chez votre fournisseur de domaine. Copiez-le.
+3. Cliquez sur **Vérifier**. Quand le domaine est **Relié**, le certificat HTTPS est créé tout seul.
+
+Détails : [Domaine personnalisé & DNS](/docs/domaines/domaine-custom).
+
+## Revenir à une version précédente
+
+Dans **Déploiements**, choisissez une version construite, puis **Revenir à cette version**. Elle est remise en ligne **sans reconstruction**. Vos variables et vos données ne changent pas.
+
+> ⚠️ La prochaine mise à jour automatique remplacera cette version.
+
+## Ressources et quota
+
+- **Ressources des composants** fixe ce que chacun peut utiliser (processeur, mémoire, stockage).
+- Le **quota du projet** est la limite commune à tout le projet. Un administrateur peut le modifier au même endroit, dans la limite de votre offre.
+
+> 💡 Pour **arrêter** un composant sans le supprimer, mettez son nombre d'**instances** à 0 dans **Réglages**.
+
+## Supprimer une application
+
+Dans **Réglages** → **Supprimer l'application** :
+
+1. Choisissez de **sauvegarder** les bases PostgreSQL avant, ou de supprimer sans sauvegarde.
+2. Si l'application a un stockage S3 créé par Nubiecloud, cochez la case pour effacer **aussi ses fichiers**. Sinon ils sont gardés, et vous les retrouvez dans **Stockage S3**.
+3. Écrivez le nom de l'application pour confirmer.
+
+La suppression continue même si vous quittez la page. Le projet créé avec l'application part aussi s'il est vide.
+
+> ⚠️ La suppression est **définitive**. La dernière sauvegarde ne couvre pas les autres types de bases.
+
+## Voir aussi
+
+- [Mises à jour automatiques](/docs/applications/mises-a-jour-automatiques)
+- [Environnements](/docs/applications/environnements)
+- [Sauvegardes](/docs/backups)

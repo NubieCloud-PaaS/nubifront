@@ -7,6 +7,8 @@ A **build configuration** (BuildConfiguration) describes **how** and **when** Nu
 
 > 💡 A single repository can have **several configurations** (for example `frontend` and `backend` in a monorepo), each with its own rules.
 
+> ℹ️ This page is about **images built without an application**. For an application, see [Automatic updates](/en/docs/applications/mises-a-jour-automatiques).
+
 ## Build parameters
 
 | Field | Default | Role |
@@ -39,7 +41,6 @@ The variables available in the tag pattern are `{branch}`, `{sha}`, `{date}` and
 | **Automatic build enabled** | no | (master switch) |
 | **On push** | yes | a `git push` |
 | **On tag** | no | the creation of a tag |
-| **On pull request** | no | the opening/update of a PR |
 
 ## Filters
 

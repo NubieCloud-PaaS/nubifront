@@ -7,6 +7,8 @@ Une **configuration de build** (BuildConfiguration) décrit **comment** et **qua
 
 > 💡 Un même dépôt peut avoir **plusieurs configurations** (par exemple `frontend` et `backend` dans un monorepo), chacune avec ses propres règles.
 
+> ℹ️ Cette page concerne les **images construites sans application**. Pour une application, voir [Mises à jour automatiques](/docs/applications/mises-a-jour-automatiques).
+
 ## Paramètres de build
 
 | Champ | Défaut | Rôle |
@@ -39,7 +41,6 @@ Les variables disponibles dans le motif de tag sont `{branch}`, `{sha}`, `{date}
 | **Build automatique activé** | non | (interrupteur général) |
 | **Sur push** | oui | un `git push` |
 | **Sur tag** | non | la création d'un tag |
-| **Sur pull request** | non | l'ouverture/mise à jour d'une PR |
 
 ## Filtres
 

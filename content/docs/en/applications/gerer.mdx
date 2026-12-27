@@ -1,0 +1,78 @@
+---
+title: Manage an application
+description: Variables, domains, logs, versions, resources, adding a database or storage, and deletion — from the application page.
+---
+
+In **Applications**, open your application. Everything is set from its tabs.
+
+| Tab | What you do there |
+|-----|-------------------|
+| **Overview** | See the state of the components, open the application, add a service, a database or storage |
+| **Deployments** | Start a build, go back to a version, set automatic updates |
+| **Variables** | Add, replace or remove a variable |
+| **Logs** | Read what each component writes |
+| **Monitoring** | Follow the health of the application |
+| **Data** | Open a database console |
+| **Domains** | Connect your domain name |
+| **Settings** | Instances, commands, health check, configuration files, deletion |
+
+## Save your changes
+
+Your changes are not applied right away. An **Unsaved changes** banner appears: click **Save and redeploy** to apply them, or **Cancel**. Only the changed components restart, without downtime.
+
+## Variables
+
+A variable connected to a database, a component or storage **updates by itself**: you have no password to copy. Secret values are encrypted and never shown again; you can only replace them.
+
+## Add a database, a service or storage
+
+From the overview:
+
+- **Add a database**: choose the type, then the component and the variable that will receive its address;
+- **Add a service**: a Docker image or another folder of the same repository;
+- **Add file storage (S3)**: its variables are filled in for you.
+
+Nothing is created until you save.
+
+## Find the credentials of a database
+
+Click **Credentials** next to the database. You can read them again at any time if you are a project administrator.
+
+## Domains
+
+1. Add your domain, then save.
+2. The screen shows the record to create at your domain provider. Copy it.
+3. Click **Check**. Once the domain is **Linked**, the HTTPS certificate is created automatically.
+
+Details: [Custom domain & DNS](/en/docs/domaines/domaine-custom).
+
+## Go back to an earlier version
+
+In **Deployments**, choose a built version, then **Go back to this version**. It goes online again **without a rebuild**. Your variables and data do not change.
+
+> ⚠️ The next automatic update will replace this version.
+
+## Resources and quota
+
+- **Component resources** sets what each one can use (CPU, memory, storage).
+- The **project quota** is the limit shared by the whole project. An administrator can change it in the same place, within your plan.
+
+> 💡 To **stop** a component without deleting it, set its number of **instances** to 0 in **Settings**.
+
+## Delete an application
+
+In **Settings** → **Delete application**:
+
+1. Choose to **back up** the PostgreSQL databases first, or to delete without a backup.
+2. If the application has S3 storage created by Nubiecloud, tick the box to erase **its files too**. Otherwise they are kept, and you find them in **S3 storage**.
+3. Type the application name to confirm.
+
+The deletion continues even if you leave the page. The project created with the application is removed too if it is empty.
+
+> ⚠️ Deletion is **permanent**. The last backup does not cover the other types of databases.
+
+## See also
+
+- [Automatic updates](/en/docs/applications/mises-a-jour-automatiques)
+- [Environments](/en/docs/applications/environnements)
+- [Backups](/en/docs/backups)

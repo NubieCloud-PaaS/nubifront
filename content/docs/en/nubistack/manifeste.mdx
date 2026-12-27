@@ -15,7 +15,7 @@ databases:            # managed databases (optional)
   - name: db
     type: postgres
 
-services:             # at least one service (required)
+services:             # at least one service, template or database
   - name: api
     type: web
     image: my-registry/api:1.0
@@ -51,6 +51,7 @@ A service = an application that runs.
 | `dependsOn` | `[]` | Blocks (services or databases) that must be online before this one. |
 | `resources` | platform defaults | `{ cpu, memory, storage }` (see [Resources](#resources)). |
 | `schedule` | — | Cron expression. **Type `cron` only, and required for it.** |
+| `internet` | open | `false` blocks all outgoing connections. To isolate untrusted code. |
 | `env` | `{}` | Environment variables (see [`env`](#env--the-five-forms)). |
 
 > ⚠️ **`build` or `image`, never both, never neither.** That choice determines whether the block goes through a build phase.
@@ -86,6 +87,8 @@ To use when the platform must build the image from your repository.
 | `buildFilter` | — | Paths that trigger a rebuild. E.g. `['api/**', 'shared/**']` |
 | `builderImage` | — | Build image (`buildpack` method) |
 | `buildArgs` | `{}` | Arguments frozen **into the image** (≠ runtime variables) |
+| `onPush` | `deploy` | `deploy`: build and put online; `build`: build only; `manual`: do nothing |
+| `onTag` | `false` | Applies the same choice on every new tag |
 
 ```yaml
 - name: front
@@ -124,7 +127,7 @@ A **managed** database or message broker: the platform provisions it, generates 
 | Field | Default | Role |
 |-------|--------|------|
 | `name` | — | **Required.** Unique name, referenced by `fromDatabase`. |
-| `type` | — | **Required.** `postgres`, `redis`, `mysql`, `mongodb` or `rabbitmq`. |
+| `type` | — | **Required.** `postgres`, `redis`, `mysql`, `mongodb`, `rabbitmq` or `kafka`. |
 | `version` | the type's default version | Version to deploy |
 | `resources` | platform defaults | `{ cpu, memory, storage }` |
 | `enableBackups` | `false` | Automatic backups |
@@ -197,6 +200,64 @@ POST /blueprints/stacks/{id}/bricks/{name}/credentials
 
 ---
 
+## `templates[]`
+
+A ready-made application, such as n8n or Metabase.
+
+| Field | Role |
+|-------|------|
+| `name` | **Required.** Unique name |
+| `app` | **Required.** `keycloak`, `n8n`, `metabase`, `hasura`, `docuseal`, `openwebui`, `odoo` or `wordpress` |
+| `database` | The PostgreSQL from `databases[]` that holds its data. Required, except for `odoo` and `wordpress`, which have their own |
+| `version`, `resources`, `domain` | Optional |
+| `adminEmail` | `odoo` and `wordpress`: the administrator's address |
+| `language` | `odoo`: language, for example `en_US` |
+
+```yaml
+databases:
+  - name: data
+    type: postgres
+templates:
+  - name: automation
+    app: n8n
+    database: data
+```
+
+> ℹ️ `openwebui` needs a database with `extensions: [pgvector]`. Once created, a template is set on its own page: changing its line here does not redeploy it.
+
+---
+
+## `objectStorage[]`
+
+S3 file storage, created by Nubiecloud (`managed`) or already yours (`external`).
+
+```yaml
+objectStorage:
+  - name: files                   # created by Nubiecloud
+  - name: archives                # yours
+    type: external
+    endpoint: https://s3.example.com
+    bucket: my-archives
+    region: eu-west-1             # optional
+    accessKeyId: { sync: false }
+    secretAccessKey: { sync: false }
+
+services:
+  - name: api
+    image: my-registry/api:1.0
+    env:
+      S3_ENDPOINT:   { fromObjectStorage: { name: files, property: endpoint } }
+      S3_BUCKET:     { fromObjectStorage: { name: files, property: bucket } }
+      S3_ACCESS_KEY: { fromObjectStorage: { name: files, property: accessKeyId } }
+      S3_SECRET_KEY: { fromObjectStorage: { name: files, property: secretAccessKey } }
+```
+
+`property` accepts `endpoint`, `endpointHost` (without `https://`), `region`, `bucket`, `accessKeyId` and `secretAccessKey`.
+
+> ℹ️ The `managed` type needs the Professional plan or higher. The `external` type is open to every plan. With `sync: false`, your keys are asked for at deployment and encrypted.
+
+---
+
 ## Resources
 
 `resources` is always expressed the same way, for a service as for a database:
@@ -245,6 +306,8 @@ env:
 ```yaml
 DATABASE_URL: { fromDatabase: { name: db, property: connectionString, scheme: postgresql+asyncpg } }
 ```
+
+> ⚠️ **Kafka** has no `connectionString`: use `host`, `port`, `user` and `password`.
 
 ### 3. From a neighboring service — `fromService`
 

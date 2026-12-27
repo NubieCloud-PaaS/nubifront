@@ -77,6 +77,10 @@ Only the blocks concerned by that repository and that branch are rebuilt; the ot
 
 > 💡 To limit useless rebuilds in a monorepo, use `buildFilter` in the manifest — for example `['apps/web/**']` to rebuild the front end only when it changes. See [the manifest](/en/docs/nubistack/manifeste#build).
 
+To build without going online, or to do nothing, use `onPush` in the manifest or the [application settings](/en/docs/applications/mises-a-jour-automatiques).
+
+> ℹ️ A push does not read the repository's `nubicloud.yaml` again. To apply a changed manifest, use the console.
+
 ## What to do when a block fails?
 
 | Symptom | Where to look |

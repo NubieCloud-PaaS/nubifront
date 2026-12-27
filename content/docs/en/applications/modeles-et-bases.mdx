@@ -1,0 +1,52 @@
+---
+title: Templates and databases
+description: Install a ready-made application with its database, or create a database on its own or inside an application.
+---
+
+## Install a template
+
+**New application** → **A template**.
+
+| Template | Purpose | Plan |
+|----------|---------|------|
+| **n8n** | Automate tasks | all |
+| **Metabase** | Dashboards and analytics | all |
+| **Odoo** | Business management | all |
+| **WordPress** | Website and blog | all |
+| **Keycloak** | User sign-in | all |
+| **Hasura** | API on your database | all |
+| **DocuSeal** | Document signing | from Professional |
+| **Open WebUI** | Chat with an AI | from Professional |
+
+A name is enough: the database, the file storage if one is needed and the HTTPS address are created and connected for you. The screen shows the resources needed before you deploy.
+
+> ℹ️ DocuSeal and Open WebUI store files: they need S3 storage, available from the Professional plan.
+
+### First access
+
+On the application page, click **First access**:
+
+- either an **administrator account** was created, and its password is shown there;
+- or you create your account when you first open the application. Until then, the address is **protected by a login**, shown in the same place.
+
+The variables and domains of a template are set on its **full settings** page.
+
+## Create a database
+
+**Databases** menu → **New database**:
+
+1. **Which database?** PostgreSQL, MySQL, Redis, RabbitMQ or Kafka.
+2. **Where should it go?** On its own, in its own project, or **in an application**, where it is connected automatically.
+3. **What size?** Small, medium or large. You can make it bigger later.
+
+For PostgreSQL, you can tick **Back up every day**.
+
+> ℹ️ **Kafka** is created on its own: copy its addresses into your application.
+
+> ⚠️ For RabbitMQ, access to the console over the Internet is chosen **at creation** and cannot be turned on later.
+
+## See also
+
+- [Managed services reference](/en/docs/services-manages/reference)
+- [Deploying Odoo](/en/docs/saas/odoo) and [WordPress](/en/docs/saas/wordpress)
+- [S3 storage](/en/docs/nubis3)

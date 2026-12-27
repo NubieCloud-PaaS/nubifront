@@ -7,24 +7,26 @@ description: Create and manage S3-compatible object storage buckets — files, q
 
 ## Availability per plan
 
-| Plan | Buckets included |
-|------|:----------------:|
-| FREE | 0 (NubiS3 not available) |
-| PROFESSIONAL | 10 |
-| BUSINESS | 25 |
-| ENTERPRISE | unlimited |
+| Plan | Buckets included | Space included |
+|------|:---:|:---:|
+| FREE | 0 | — |
+| PROFESSIONAL | 10 | 100 GB |
+| BUSINESS | 25 | 500 GB |
+| ENTERPRISE | unlimited | custom |
 
 > ℹ️ NubiS3 is **not available on the FREE plan**. From **PROFESSIONAL** onwards you get buckets; any attempt to create more than the plan's quota is refused.
 
 ## Create a bucket
 
-From the **NubiS3** page → **Create a bucket**:
+**S3 storage** menu → **New bucket**:
 
 | Field | Rules |
 |-------|--------|
 | **Name** | 3 to 63 characters, lowercase letters, digits and dashes (starts/ends with an alphanumeric character) |
 | **Description** | optional, max 500 characters |
 | **Quota** | optional — size limit for the bucket (otherwise unlimited) |
+
+> 💡 **For an application, add the storage from its own page instead**: the variables fill themselves in. See [Manage an application](/en/docs/applications/gerer). A free account can connect its own S3 storage there.
 
 ## Manage the files
 

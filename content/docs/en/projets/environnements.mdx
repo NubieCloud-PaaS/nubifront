@@ -21,7 +21,7 @@ From your project → **Environments** → **Create an environment**:
 - a free-form **name** (e.g. "QA", "Production EU"),
 - a **type** among those above.
 
-> ⚠️ **No environment is created automatically** with the project: create at least one before you can deploy (see [step 5 of the Quickstart](/en/docs/quickstart)).
+> ℹ️ [New application](/en/docs/applications) creates the production environment for you. A project created by hand has none: add one before deploying.
 
 Each environment has its own **isolated space** (namespace): the applications of one environment are partitioned off from the others.
 
@@ -33,9 +33,11 @@ There is **no limit on the number** of environments. However, the **project quot
 
 You can rename an environment or change its type, and delete it (which removes its deployments). These actions require the project's **Admin** role.
 
-## About "promotion"
+## Move from test to production
 
-> ℹ️ There is no (yet) **automatic promotion** feature from one environment to another (copying the configuration or the image from `staging` to `prod`). To go to production, **deploy the application** in the target environment reusing the same [built image](/en/docs/builds/suivi#built-images).
+For an application created from **New application**, you send **exactly the tested version** to production. See [Test before production](/en/docs/applications/environnements).
+
+For a deployment created another way, deploy into the target environment and reuse the same [image](/en/docs/builds/suivi).
 
 ## See also
 

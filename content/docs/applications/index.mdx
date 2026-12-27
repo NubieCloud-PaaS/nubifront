@@ -1,0 +1,67 @@
+---
+title: Créer une application
+description: Mettre une application en ligne en trois écrans — choisir la source, vérifier ce que Nubiecloud a compris, suivre le déploiement.
+---
+
+Une **application** regroupe tout ce qui la fait fonctionner : le code, les bases de données, le stockage de fichiers et les adresses. Vous la créez en une fois. Nubiecloud construit, relie et met en ligne ses **composants** dans le bon ordre.
+
+Ouvrez **Applications**, puis cliquez sur **Nouvelle application**.
+
+## 1. Choisir la source
+
+| Source | Quand la choisir |
+|--------|------------------|
+| **Un dépôt Git** | Votre code est sur GitHub ou GitLab. Choisissez un dépôt connecté, ou collez l'adresse d'un dépôt public. |
+| **Une image Docker** | L'image est déjà construite. Donnez son adresse et le port écouté. |
+| **Un modèle** | Vous voulez n8n, Metabase, Odoo, WordPress… Voir [Modèles et bases](/docs/applications/modeles-et-bases). |
+| **Un fichier** | Vous avez un `docker-compose.yml` ou un [`nubicloud.yaml`](/docs/nubistack/manifeste) à coller. |
+
+Pour un dépôt, choisissez la **branche** si ce n'est pas celle par défaut, puis cliquez sur **Analyser le dépôt**.
+
+> 💡 Un dépôt public fonctionne sans connexion, mais l'application **ne se mettra pas à jour toute seule**. Pour cela, [connectez le dépôt](/docs/builds/connecter-un-depot).
+
+## 2. Vérifier et déployer
+
+Nubiecloud affiche ce qu'il a compris de votre projet. Corrigez ce qui ne va pas :
+
+- le **nom** de l'application ;
+- ses **composants** : application web, service interne, tâche de fond ou tâche planifiée ;
+- les **bases et le stockage** dont elle a besoin, déjà reliés ;
+- les **valeurs à renseigner** : les clés que seule votre équipe connaît. Elles sont chiffrées ;
+- ce qui se passe **à chaque modification de la branche** (voir [Mises à jour automatiques](/docs/applications/mises-a-jour-automatiques)) ;
+- les **ressources** nécessaires, comparées à ce qu'il reste dans votre offre.
+
+Les points incertains sont regroupés sous **À vérifier avant de déployer**. Relisez-les, puis cochez **J'ai vérifié ces points**.
+
+> ℹ️ **Rien n'est créé avant votre clic sur « Déployer ».** Le projet et l'environnement de production sont ensuite créés pour vous.
+
+### Votre application enregistre des fichiers ?
+
+Quand Nubiecloud repère un stockage S3 dans votre code, vous avez trois choix :
+
+- **Créé par NubieCloud** : le stockage est créé et relié tout seul (à partir de l'offre Professionnel) ;
+- **J'ai déjà un stockage S3** : donnez son adresse, le nom du bucket et ses deux clés ;
+- **Je remplis les variables moi-même**.
+
+## 3. Suivre la mise en ligne
+
+Chaque composant passe par trois étapes : **Construction**, **Mise en ligne**, **En service**. Un composant qui dépend d'un autre l'attend, et l'écran vous dit lequel.
+
+Vous pouvez quitter la page : le déploiement continue. Une fois tout en ligne, cliquez sur **Ouvrir l'application**. La première fois, le certificat HTTPS peut prendre quelques minutes.
+
+| Si… | Faites |
+|-----|--------|
+| la construction échoue | ouvrez **Journal de construction**, corrigez, puis **Relancer** ([checklist](/docs/depannage/build-echoue)) |
+| l'application s'arrête au démarrage | **Gérer** → **Journaux** |
+| rien n'avance depuis plusieurs minutes | **Synchroniser** : l'état réel est relu, rien n'est supprimé |
+| les ressources manquent | **Ressources des composants**, ou le quota du projet |
+
+## Votre compte n'est pas encore validé ?
+
+Une nouvelle organisation est validée par notre équipe. En attendant, cliquez sur **Préparer l'application** : elle est gardée et **démarre toute seule** dès la validation. Vous recevez un e-mail.
+
+## Voir aussi
+
+- [Gérer une application](/docs/applications/gerer)
+- [Ajouter un environnement de test](/docs/applications/environnements)
+- [Écrire soi-même un `nubicloud.yaml`](/docs/nubistack)

@@ -38,14 +38,14 @@ Les **services managés** sont des briques d'infrastructure prêtes à l'emploi 
 
 ## Connecter une application à un service
 
-Le principe est toujours le même (illustré dans l'[étape 10 du Quickstart](/docs/quickstart)) :
+**Une base ajoutée [dans une application](/docs/applications/modeles-et-bases) est reliée toute seule** : vous n'avez rien à recopier. Pour une base créée à part :
 
 1. **Déployez le service d'abord** (ex. PostgreSQL).
 2. Sur la page du service, **récupérez la chaîne de connexion** (hôte interne, port, base).
 3. **Ajoutez-la dans les variables d'environnement** de votre application (ex. `DATABASE_URL`).
 4. (Re)démarrez l'application.
 
-> ⚠️ Le câblage est **explicite** : Nubiecloud déploie le service, mais c'est vous qui copiez la chaîne de connexion vers votre application.
+> ℹ️ Une base créée à part ne se relie pas seule : c'est vous qui recopiez sa chaîne de connexion.
 
 ## Aller plus loin
 

@@ -24,7 +24,7 @@ export const ThemeProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   // La section /docs (Fumadocs) pilote son propre thème, avec son propre stockage.
   // Sans cette garde, l'effet ci-dessous retirerait la classe `light` posée par
   // Fumadocs — d'où un fond clair sous un texte clair hérité des tokens sombres.
-  const isDocs = pathname?.startsWith('/docs') ?? false;
+  const isDocs = /^\/(en\/)?docs(\/|$)/.test(pathname ?? '');
 
   useEffect(() => {
     if (isDocs) return;

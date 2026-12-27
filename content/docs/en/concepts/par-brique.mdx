@@ -36,7 +36,7 @@ The project groups the applications of a single product and receives a **share o
 | **Manage project members** | Invitations and roles at the project level. |
 | **Track applications** | View of the applications and their consumption, **per environment**. |
 
-> ⚠️ **An environment is not created automatically.** After creating a project, create at least one environment before you can deploy an application into it. See [step 5 of the Quickstart](/en/docs/quickstart).
+> ℹ️ With [New application](/en/docs/applications), the project and the production environment are created for you. If you create a project by hand, add an environment to it before deploying.
 
 ---
 
@@ -55,7 +55,7 @@ The application is the service running in an environment. This is where day-to-d
 | **Expose** | **Custom domain** + **TLS**. |
 | **Add dependencies** | Deploy **managed services** (PostgreSQL, MySQL, Redis, RabbitMQ, Kafka) and **wire their credentials** into the application. |
 
-> 💡 **Order of dependencies.** If an application needs a database to start, deploy the database **first**, collect its connection string, then inject it into the app's env variables. See [step 10 of the Quickstart](/en/docs/quickstart).
+> 💡 **A database inside an application is connected automatically.** You only copy its connection string if it was created separately.
 
 ---
 

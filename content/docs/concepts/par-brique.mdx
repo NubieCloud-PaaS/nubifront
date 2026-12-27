@@ -36,7 +36,7 @@ Le projet regroupe les applications d'un même produit et reçoit une **part des
 | **Gérer les membres projet** | Invitations et rôles au niveau du projet. |
 | **Suivre les applications** | Vue des applications et de leur consommation, **par environnement**. |
 
-> ⚠️ **Un environnement n'est pas créé automatiquement.** Après avoir créé un projet, créez au moins un environnement avant de pouvoir y déployer une application. Voir l'[étape 5 du Quickstart](/docs/quickstart).
+> ℹ️ Avec [Nouvelle application](/docs/applications), le projet et l'environnement de production sont créés pour vous. Si vous créez un projet à la main, ajoutez-lui un environnement avant de déployer.
 
 ---
 
@@ -55,7 +55,7 @@ L'application est le service qui tourne dans un environnement. C'est là que se 
 | **Exposer** | **Domaine custom** + **TLS**. |
 | **Ajouter des dépendances** | Déployer des **services managés** (PostgreSQL, MySQL, Redis, RabbitMQ, Kafka) et **brancher leurs credentials** dans l'application. |
 
-> 💡 **Ordre des dépendances.** Si une application a besoin d'une base pour démarrer, déployez la base **d'abord**, récupérez sa chaîne de connexion, puis injectez-la dans les variables d'env de l'app. Voir l'[étape 10 du Quickstart](/docs/quickstart).
+> 💡 **Une base dans une application est reliée toute seule.** Vous ne recopiez sa chaîne de connexion que si elle a été créée à part.
 
 ---
 

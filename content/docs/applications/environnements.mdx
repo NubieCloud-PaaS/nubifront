@@ -1,0 +1,32 @@
+---
+title: Tester avant la production
+description: Ajouter un environnement de test à une application, puis mettre en production exactement la version testée.
+---
+
+Une application créée depuis **Nouvelle application** démarre avec un environnement de **production**. Ajoutez-en un autre pour essayer vos changements sans toucher au premier.
+
+## Ajouter un environnement
+
+Sur la page de l'application, cliquez sur **+ Environnement**. Vous obtenez une copie : mêmes composants, **bases neuves et vides**, nouvelle adresse. Vos données ne sont pas copiées.
+
+1. Choisissez son usage : **Test**, **Préproduction** ou **Production**.
+2. Choisissez sa **branche**. Avec la même branche, une poussée met les deux environnements à jour.
+3. Décidez de chaque **valeur secrète** : une nouvelle, ou celle de l'autre environnement. Préférez des clés de test.
+4. Relisez les **adresses à vérifier** : elles peuvent mener au premier environnement.
+5. Cliquez sur **Créer et déployer**.
+
+> ⚠️ Si vous reprenez le même bucket S3, un essai peut modifier ou effacer les vrais fichiers.
+
+> ℹ️ Les fichiers de configuration ne sont pas copiés : ajoutez-les ensuite dans **Réglages**. L'environnement utilise aussi les ressources de votre offre.
+
+## Mettre en ligne la version testée
+
+Sur l'environnement de test, cliquez sur **Mettre en ligne sur « … »**. L'écran compare les deux environnements et indique, pour chaque composant, ce qui va se passer.
+
+**L'image testée est envoyée telle quelle**, sans reconstruction. Seule exception : un composant dont les arguments de construction diffèrent est reconstruit. Les variables, les domaines et les données de la production ne changent pas.
+
+Si une variable manque en production, l'écran vous prévient avant l'envoi.
+
+## Supprimer un environnement
+
+Dans **Réglages** → **Supprimer l'environnement**, écrivez son nom pour confirmer. Les autres environnements ne changent pas.

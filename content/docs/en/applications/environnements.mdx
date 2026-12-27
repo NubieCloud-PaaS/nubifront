@@ -1,0 +1,32 @@
+---
+title: Test before production
+description: Add a test environment to an application, then put exactly the tested version into production.
+---
+
+An application created from **New application** starts with a **production** environment. Add another one to try your changes without touching the first.
+
+## Add an environment
+
+On the application page, click **+ Environment**. You get a copy: same components, **new empty databases**, new address. Your data is not copied.
+
+1. Choose its purpose: **Test**, **Pre-production** or **Production**.
+2. Choose its **branch**. With the same branch, a push updates both environments.
+3. Decide on each **secret value**: a new one, or the one from the other environment. Prefer test keys.
+4. Read the **addresses to check**: they may lead to the first environment.
+5. Click **Create and deploy**.
+
+> ⚠️ If you reuse the same S3 bucket, a test can change or erase the real files.
+
+> ℹ️ Configuration files are not copied: add them afterwards in **Settings**. The environment also uses resources from your plan.
+
+## Put the tested version online
+
+On the test environment, click **Put online on "…"**. The screen compares the two environments and shows, for each component, what will happen.
+
+**The tested image is sent as it is**, without a rebuild. The only exception: a component whose build arguments differ is rebuilt. The production variables, domains and data do not change.
+
+If a variable is missing in production, the screen warns you before sending.
+
+## Delete an environment
+
+In **Settings** → **Delete environment**, type its name to confirm. The other environments do not change.

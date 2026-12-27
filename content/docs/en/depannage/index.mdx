@@ -11,14 +11,19 @@ This page gathers the most common situations. For builds, see also the [dedicate
 - Use **Resend code** (limited to a few sends per minute).
 - Check that the email address you entered is correct.
 
-## I cannot deploy: "no environment"
+## I cannot deploy
 
-A project has **no default environment**. Create one (dev/staging/prod) before deploying — see [Environments](/en/docs/projets/environnements).
+- **Account waiting for approval**: prepare the application, it will start by itself. See [Create an application](/en/docs/applications).
+- **"No environment"**: you are deploying into a project created by hand. [Add an environment to it](/en/docs/projets/environnements).
+
+## My GitHub repository does not appear
+
+Grant access with **Choose my repositories on GitHub**, then **Refresh the list**. See [Connecting a repository](/en/docs/builds/connecter-un-depot).
 
 ## My deployment does not start
 
 - Read the application's **[logs](/en/docs/monitoring)**: the startup error shows up there.
-- Frequent causes: **missing environment variable**, **database not wired** (connection string absent — see [step 10 of the Quickstart](/en/docs/quickstart)), application **port** different from the one the framework expects.
+- Frequent causes: **missing environment variable**, **database not connected**, application **port** different from the one expected.
 - Check the **health check**: a path answering with an error makes the app "unhealthy".
 
 ## Domain that does not resolve

@@ -77,6 +77,10 @@ Seules les briques concernées par ce dépôt et cette branche sont reconstruite
 
 > 💡 Pour limiter les rebuilds inutiles dans un monorepo, utilisez `buildFilter` dans le manifeste — par exemple `['apps/web/**']` pour ne rebuilder le front que quand il change. Voir [le manifeste](/docs/nubistack/manifeste#build).
 
+Pour construire sans mettre en ligne, ou ne rien faire, utilisez `onPush` dans le manifeste ou les [réglages de l'application](/docs/applications/mises-a-jour-automatiques).
+
+> ℹ️ Une poussée ne relit pas le fichier `nubicloud.yaml` du dépôt. Pour appliquer un manifeste modifié, passez par la console.
+
 ## Que faire quand une brique échoue ?
 
 | Symptôme | Piste |

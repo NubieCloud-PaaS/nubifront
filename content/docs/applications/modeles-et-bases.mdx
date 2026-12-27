@@ -1,0 +1,52 @@
+---
+title: Modèles et bases de données
+description: Installer une application prête à l'emploi avec sa base, ou créer une base de données seule ou dans une application.
+---
+
+## Installer un modèle
+
+**Nouvelle application** → **Un modèle**.
+
+| Modèle | Usage | Offre |
+|--------|-------|-------|
+| **n8n** | Automatiser des tâches | toutes |
+| **Metabase** | Tableaux de bord et statistiques | toutes |
+| **Odoo** | Gestion d'entreprise | toutes |
+| **WordPress** | Site et blog | toutes |
+| **Keycloak** | Connexion des utilisateurs | toutes |
+| **Hasura** | API sur votre base | toutes |
+| **DocuSeal** | Signature de documents | dès Professionnel |
+| **Open WebUI** | Discuter avec une IA | dès Professionnel |
+
+Un nom suffit : la base, le stockage de fichiers s'il en faut un et l'adresse HTTPS sont créés et reliés pour vous. L'écran affiche les ressources nécessaires avant de déployer.
+
+> ℹ️ DocuSeal et Open WebUI enregistrent des fichiers : ils ont besoin d'un stockage S3, disponible à partir de l'offre Professionnel.
+
+### Premier accès
+
+Sur la page de l'application, cliquez sur **Premier accès** :
+
+- soit un **compte administrateur** a été créé, et son mot de passe s'y lit ;
+- soit vous créez votre compte à la première ouverture. Jusque-là, l'adresse est **protégée par un identifiant**, affiché au même endroit.
+
+Les variables et les domaines d'un modèle se règlent sur sa **fiche complète**.
+
+## Créer une base de données
+
+Menu **Bases de données** → **Nouvelle base** :
+
+1. **Quelle base ?** PostgreSQL, MySQL, Redis, RabbitMQ ou Kafka.
+2. **Où la mettre ?** Seule, dans son propre projet, ou **dans une application**, où elle est reliée toute seule.
+3. **Quelle taille ?** Petite, moyenne ou grande. Vous pourrez l'agrandir plus tard.
+
+Pour PostgreSQL, vous pouvez cocher **Sauvegarder tous les jours**.
+
+> ℹ️ **Kafka** se crée seul : recopiez ses adresses dans votre application.
+
+> ⚠️ Pour RabbitMQ, l'accès à la console sur Internet se choisit **à la création** et ne peut plus être activé ensuite.
+
+## Voir aussi
+
+- [Référence des services managés](/docs/services-manages/reference)
+- [Déployer Odoo](/docs/saas/odoo) et [WordPress](/docs/saas/wordpress)
+- [Stockage S3](/docs/nubis3)

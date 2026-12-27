@@ -1,43 +1,54 @@
 ---
 title: Connecter un dépôt Git
-description: Relier vos dépôts GitHub/GitLab à Nubiecloud via OAuth (ou jeton), sélectionner un dépôt, gérer plusieurs comptes.
+description: Relier vos dépôts GitHub ou GitLab à Nubiecloud, ajouter un dépôt manquant, comprendre les droits demandés et déconnecter.
 ---
 
-Pour builder une application CODE, Nubiecloud doit accéder à votre **dépôt Git**. La connexion se fait depuis la section **Builds**.
+Connecter un dépôt permet à Nubiecloud de lire votre code, y compris privé, et de mettre votre application à jour à chaque `git push`.
 
-## Fournisseurs supportés
+Vous pouvez le faire à deux endroits :
 
-| Fournisseur | Connexion |
-|-------------|-----------|
-| **GitHub** | OAuth |
-| **GitLab** | OAuth ou **jeton d'accès personnel (PAT)** |
+- pendant la création : **Nouvelle application** → **Un dépôt Git** → **Connecter un dépôt** ;
+- à tout moment : **Organisation** → **Dépôts connectés**.
 
-## Connecter un compte (OAuth)
+## GitHub
 
-1. Dans **Builds**, choisissez **Connecter un dépôt**.
-2. Sélectionnez le fournisseur (**GitHub** ou **GitLab**).
-3. Une fenêtre d'autorisation OAuth s'ouvre : connectez-vous et autorisez Nubiecloud.
-4. De retour dans la console, vos dépôts accessibles apparaissent.
+1. Choisissez **GitHub**. Une fenêtre GitHub s'ouvre.
+2. Autorisez Nubiecloud à vous reconnaître.
+3. La première fois, GitHub vous demande d'installer l'application Nubiecloud. Choisissez votre compte ou votre organisation, puis **les dépôts** que Nubiecloud pourra lire.
+4. La fenêtre se ferme toute seule et vos dépôts s'affichent. Choisissez celui à connecter.
 
-> 🔒 Les jetons d'accès sont **chiffrés** (chiffrement de type Fernet) avant stockage. Nubiecloud ne révoque pas le jeton côté GitHub/GitLab quand vous le supprimez : pour couper l'accès complètement, révoquez aussi l'autorisation dans les paramètres de votre compte Git.
+> 🔒 Nubiecloud ne voit que les dépôts que vous avez choisis, **en lecture seule**.
 
-## Sélectionner un dépôt
+### Un dépôt manque dans la liste
 
-- La console **liste vos dépôts** (par lots de 50, avec **chargement progressif**).
-- Une **recherche** permet de filtrer par nom quand vous avez beaucoup de dépôts.
-- Vous pouvez aussi **saisir une URL** de dépôt directement (le fournisseur est détecté automatiquement).
-- Chaque dépôt affiche son propriétaire, sa visibilité (public/privé) et sa **branche par défaut**.
+Cliquez sur **Choisir mes dépôts sur GitHub**, ajoutez le dépôt et enregistrez. Revenez dans la console et cliquez sur **Actualiser la liste**.
 
-## Plusieurs comptes, plusieurs dépôts
+Pour un dépôt d'organisation, c'est parfois un administrateur de cette organisation GitHub qui doit donner l'accès.
 
-- Vous pouvez connecter **plusieurs comptes** (par exemple un compte GitHub *et* un compte GitLab).
-- Un même compte donne accès à **tous les dépôts** auxquels il a droit chez le fournisseur.
+## GitLab
+
+1. Choisissez **GitLab** et autorisez Nubiecloud dans la fenêtre qui s'ouvre.
+2. Choisissez le dépôt à connecter.
+
+Un **jeton d'accès personnel** est aussi possible.
+
+> ℹ️ Pour les mises à jour automatiques, votre compte GitLab doit pouvoir gérer les webhooks du projet (rôle **Maintainer** ou plus).
+
+## La connexion n'aboutit pas
+
+| Problème | Solution |
+|----------|----------|
+| Aucune fenêtre ne s'ouvre | Autorisez les fenêtres pop-up pour la console. |
+| « Autre navigateur » | Commencez et terminez la connexion dans le **même navigateur**. |
+| Les poussées ne déclenchent rien | Ouvrez **Organisation** → **Dépôts connectés**. Si **Réparer** est proposé, cliquez dessus. |
 
 ## Déconnecter
 
-Supprimez un **jeton/compte** connecté pour retirer l'accès aux dépôts associés depuis Nubiecloud.
+Dans **Organisation** → **Dépôts connectés**, cliquez sur **Déconnecter**. L'écran liste d'abord les applications concernées : elles **restent en ligne**, mais ne reçoivent plus de mise à jour depuis ce dépôt.
+
+Pour retirer complètement l'accès, retirez aussi Nubiecloud dans les réglages de votre compte GitHub ou GitLab.
 
 ## Voir aussi
 
-- [Builds — vue d'ensemble & build manuel](/docs/builds)
-- [Build automatique](/docs/builds/build-automatique)
+- [Créer une application](/docs/applications)
+- [Mises à jour automatiques](/docs/applications/mises-a-jour-automatiques)

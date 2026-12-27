@@ -1,0 +1,40 @@
+---
+title: Automatic updates
+description: Choose what happens when code is pushed — build and put online, build only, or do nothing.
+---
+
+When the repository is connected, each `git push` to the **followed branch** can update your application. You choose this at creation, then in the application's **Deployments** tab.
+
+## On every push
+
+| Choice | Effect |
+|--------|--------|
+| **Build and put online** (default) | The new version replaces the old one with no interruption. |
+| **Build only** | The new version waits for you to click **Put online**. |
+| **Do nothing** | You start the build yourself with **Build now**. |
+
+If the build fails, **the previous version stays online**.
+
+## Fine-tune
+
+- **Followed branch**: changing it rebuilds the application from the new branch.
+- **Watched folders**: a component is rebuilt only if a file in these folders changes. Useful when one repository holds several components, for example `api/**, shared/**`.
+- **Also on every new tag**: applies the same choice when you create a tag, for example `v1.2.0`.
+
+Saving these settings does not restart the application.
+
+## See what happened
+
+**Last push** shows the result for each component: put online, waiting for your click, not rebuilt because none of its folders changed, or failed.
+
+> ℹ️ A `nubicloud.yaml` file in the repository **is not read again on every push**: the console settings are the ones that count.
+
+## "Repository not connected"
+
+Your pushes do not reach us. [Connect the repository](/en/docs/builds/connecter-un-depot).
+
+The **Organisation** → **Connected repositories** screen lists the connected repositories, the applications that follow them and connection problems. If it offers **Repair**, click it.
+
+## Build images without an application
+
+To produce several images from one repository, use a [build configuration](/en/docs/builds/build-automatique).

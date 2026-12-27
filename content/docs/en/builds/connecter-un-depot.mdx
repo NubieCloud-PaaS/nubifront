@@ -1,43 +1,54 @@
 ---
 title: Connecting a Git repository
-description: Link your GitHub/GitLab repositories to Nubiecloud via OAuth (or a token), select a repository, manage several accounts.
+description: Link your GitHub or GitLab repositories to Nubiecloud, add a missing repository, understand the permissions requested, and disconnect.
 ---
 
-To build a CODE application, Nubiecloud needs access to your **Git repository**. The connection is made from the **Builds** section.
+Connecting a repository lets Nubiecloud read your code, private code included, and update your application on every `git push`.
 
-## Supported providers
+You can do it in two places:
 
-| Provider | Connection |
-|-------------|-----------|
-| **GitHub** | OAuth |
-| **GitLab** | OAuth or **personal access token (PAT)** |
+- while creating: **New application** → **A Git repository** → **Connect a repository**;
+- at any time: **Organisation** → **Connected repositories**.
 
-## Connect an account (OAuth)
+## GitHub
 
-1. In **Builds**, choose **Connect a repository**.
-2. Select the provider (**GitHub** or **GitLab**).
-3. An OAuth authorization window opens: sign in and authorize Nubiecloud.
-4. Back in the console, the repositories you have access to appear.
+1. Choose **GitHub**. A GitHub window opens.
+2. Authorize Nubiecloud to recognize you.
+3. The first time, GitHub asks you to install the Nubiecloud application. Choose your account or organization, then **the repositories** Nubiecloud may read.
+4. The window closes on its own and your repositories appear. Choose the one to connect.
 
-> 🔒 Access tokens are **encrypted** (Fernet-style encryption) before storage. Nubiecloud does not revoke the token on the GitHub/GitLab side when you delete it: to cut access entirely, also revoke the authorization in your Git account settings.
+> 🔒 Nubiecloud only sees the repositories you chose, **read-only**.
 
-## Select a repository
+### A repository is missing from the list
 
-- The console **lists your repositories** (in batches of 50, with **progressive loading**).
-- A **search box** filters by name when you have many repositories.
-- You can also **enter a repository URL** directly (the provider is detected automatically).
-- Each repository shows its owner, its visibility (public/private) and its **default branch**.
+Click **Choose my repositories on GitHub**, add the repository and save. Go back to the console and click **Refresh the list**.
 
-## Several accounts, several repositories
+For an organization's repository, an administrator of that GitHub organization may have to grant access.
 
-- You can connect **several accounts** (for example a GitHub account *and* a GitLab account).
-- A single account gives access to **all the repositories** it is entitled to at the provider.
+## GitLab
+
+1. Choose **GitLab** and authorize Nubiecloud in the window that opens.
+2. Choose the repository to connect.
+
+A **personal access token** is also possible.
+
+> ℹ️ For automatic updates, your GitLab account must be allowed to manage the project's webhooks (**Maintainer** role or higher).
+
+## The connection does not complete
+
+| Problem | Solution |
+|---------|----------|
+| No window opens | Allow pop-up windows for the console. |
+| "Another browser" | Start and finish the connection in the **same browser**. |
+| Pushes trigger nothing | Open **Organisation** → **Connected repositories**. If **Repair** is offered, click it. |
 
 ## Disconnect
 
-Delete a connected **token/account** to remove Nubiecloud's access to the associated repositories.
+In **Organisation** → **Connected repositories**, click **Disconnect**. The screen first lists the applications concerned: they **stay online**, but no longer receive updates from this repository.
+
+To remove access completely, also remove Nubiecloud in your GitHub or GitLab account settings.
 
 ## See also
 
-- [Builds — overview & manual build](/en/docs/builds)
-- [Automatic builds](/en/docs/builds/build-automatique)
+- [Create an application](/en/docs/applications)
+- [Automatic updates](/en/docs/applications/mises-a-jour-automatiques)

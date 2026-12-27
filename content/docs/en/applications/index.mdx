@@ -1,0 +1,67 @@
+---
+title: Create an application
+description: Put an application online in three screens — choose the source, check what Nubiecloud understood, follow the deployment.
+---
+
+An **application** brings together everything that makes it work: the code, the databases, the file storage and the addresses. You create it in one go. Nubiecloud builds, connects and starts its **components** in the right order.
+
+Open **Applications**, then click **New application**.
+
+## 1. Choose the source
+
+| Source | When to choose it |
+|--------|-------------------|
+| **A Git repository** | Your code is on GitHub or GitLab. Choose a connected repository, or paste the address of a public one. |
+| **A Docker image** | The image is already built. Give its address and the port it listens on. |
+| **A template** | You want n8n, Metabase, Odoo, WordPress… See [Templates and databases](/en/docs/applications/modeles-et-bases). |
+| **A file** | You have a `docker-compose.yml` or a [`nubicloud.yaml`](/en/docs/nubistack/manifeste) to paste. |
+
+For a repository, choose the **branch** if it is not the default one, then click **Analyse the repository**.
+
+> 💡 A public repository works without a connection, but the application **will not update by itself**. For that, [connect the repository](/en/docs/builds/connecter-un-depot).
+
+## 2. Check and deploy
+
+Nubiecloud shows what it understood of your project. Correct what is wrong:
+
+- the application **name**;
+- its **components**: web application, internal service, background task or scheduled task;
+- the **databases and storage** it needs, already connected;
+- the **values to fill in**: the keys only your team knows. They are encrypted;
+- what happens **on every change to the branch** (see [Automatic updates](/en/docs/applications/mises-a-jour-automatiques));
+- the **resources** needed, compared with what is left in your plan.
+
+Uncertain points are grouped under **Check before deploying**. Read them, then tick **I have checked these points**.
+
+> ℹ️ **Nothing is created before you click "Deploy".** The project and the production environment are then created for you.
+
+### Does your application store files?
+
+When Nubiecloud finds S3 storage in your code, you have three choices:
+
+- **Created by NubieCloud**: the storage is created and connected automatically (from the Professional plan);
+- **I already have S3 storage**: give its address, the bucket name and its two keys;
+- **I'll fill in the variables myself**.
+
+## 3. Follow the deployment
+
+Each component goes through three steps: **Build**, **Going online**, **Running**. A component that depends on another one waits for it, and the screen tells you which.
+
+You can leave the page: the deployment continues. Once everything is online, click **Open the application**. The first time, the HTTPS certificate can take a few minutes.
+
+| If… | Do this |
+|-----|---------|
+| the build fails | open **Build log**, fix the problem, then **Retry** ([checklist](/en/docs/depannage/build-echoue)) |
+| the application stops on startup | **Manage** → **Logs** |
+| nothing has moved for several minutes | **Synchronise**: the real state is read again, nothing is deleted |
+| resources are missing | **Component resources**, or the project quota |
+
+## Is your account not approved yet?
+
+A new organisation is approved by our team. In the meantime, click **Prepare the application**: it is kept and **starts by itself** once your account is approved. You receive an e-mail.
+
+## See also
+
+- [Manage an application](/en/docs/applications/gerer)
+- [Add a test environment](/en/docs/applications/environnements)
+- [Write a `nubicloud.yaml` yourself](/en/docs/nubistack)

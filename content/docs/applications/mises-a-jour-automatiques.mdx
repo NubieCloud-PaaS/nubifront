@@ -1,0 +1,40 @@
+---
+title: Mises à jour automatiques
+description: Choisir ce qui se passe quand du code est poussé — construire et mettre en ligne, construire seulement, ou ne rien faire.
+---
+
+Quand le dépôt est connecté, chaque `git push` sur la **branche suivie** peut mettre votre application à jour. Le réglage se fait à la création, puis dans l'onglet **Déploiements** de l'application.
+
+## À chaque poussée
+
+| Choix | Effet |
+|-------|-------|
+| **Construire et mettre en ligne** (par défaut) | La nouvelle version remplace l'ancienne sans coupure. |
+| **Construire seulement** | La nouvelle version attend votre clic sur **Mettre en ligne**. |
+| **Ne rien faire** | Vous lancez la construction vous-même avec **Construire maintenant**. |
+
+Si la construction échoue, **la version précédente reste en ligne**.
+
+## Préciser
+
+- **Branche suivie** : la changer reconstruit l'application depuis la nouvelle branche.
+- **Dossiers surveillés** : un composant n'est reconstruit que si un fichier de ces dossiers change. Utile quand un dépôt contient plusieurs composants, par exemple `api/**, commun/**`.
+- **Aussi à chaque nouveau tag** : applique le même choix quand vous créez un tag, par exemple `v1.2.0`.
+
+Enregistrer ces réglages ne redémarre pas l'application.
+
+## Savoir ce qui s'est passé
+
+**Dernière poussée** indique le résultat pour chaque composant : mis en ligne, en attente de votre clic, non reconstruit parce qu'aucun de ses dossiers n'a changé, ou en échec.
+
+> ℹ️ Un fichier `nubicloud.yaml` présent dans le dépôt **n'est pas relu à chaque poussée** : ce sont les réglages de la console qui comptent.
+
+## « Dépôt non connecté »
+
+Vos poussées ne nous parviennent pas. [Connectez le dépôt](/docs/builds/connecter-un-depot).
+
+L'écran **Organisation** → **Dépôts connectés** liste les dépôts reliés, les applications qui les suivent et les problèmes de connexion. S'il propose **Réparer**, cliquez dessus.
+
+## Construire des images sans application
+
+Pour produire plusieurs images depuis un même dépôt, utilisez une [configuration de build](/docs/builds/build-automatique).

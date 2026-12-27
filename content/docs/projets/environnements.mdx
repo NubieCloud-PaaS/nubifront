@@ -21,7 +21,7 @@ Depuis votre projet → **Environnements** → **Créer un environnement** :
 - un **nom** libre (ex. « Recette », « Production EU »),
 - un **type** parmi ceux ci-dessus.
 
-> ⚠️ **Aucun environnement n'est créé automatiquement** avec le projet : créez-en au moins un avant de pouvoir déployer (cf. [étape 5 du Quickstart](/docs/quickstart)).
+> ℹ️ [Nouvelle application](/docs/applications) crée l'environnement de production pour vous. Un projet créé à la main n'en a pas : ajoutez-en un avant de déployer.
 
 Chaque environnement dispose de son propre **espace isolé** (namespace) : les applications d'un environnement sont cloisonnées des autres.
 
@@ -33,9 +33,11 @@ Il n'y a **pas de limite de nombre** d'environnements. En revanche, les **quotas
 
 Vous pouvez renommer un environnement ou changer son type, et le supprimer (ce qui retire ses déploiements). Ces actions requièrent le rôle **Admin** du projet.
 
-## À propos de la « promotion »
+## Passer de test en production
 
-> ℹ️ Il n'existe pas (encore) de fonction de **promotion automatique** d'un environnement à l'autre (copier la configuration ou l'image de `staging` vers `prod`). Pour passer en production, **déployez l'application** dans l'environnement cible en réutilisant la même [image buildée](/docs/builds/suivi#images-buildees).
+Pour une application créée depuis **Nouvelle application**, vous envoyez en production **exactement la version testée**. Voir [Tester avant la production](/docs/applications/environnements).
+
+Pour un déploiement créé autrement, déployez dans l'environnement cible en réutilisant la même [image](/docs/builds/suivi).
 
 ## Voir aussi
 
