@@ -49,7 +49,7 @@ const PLANS = {
       ctaStyle: 'default',
       features: [
         '0,5 vCPU, 1 Go RAM, 5 Go SSD',
-        '1 projet',
+        'Projets illimités',
         '30 builds/mois',
         'Backup hebdomadaire (7j)',
         'Support communautaire',
@@ -71,7 +71,7 @@ const PLANS = {
       accentBorder: 'border-accent-500',
       features: [
         '8 vCPU, 16 Go RAM, 200 Go SSD',
-        '5 projets',
+        'Projets illimités',
         'Builds prioritaires paralleles',
         'Déploiement < 5 min (Blue/Green)',
         'Backup quotidien (30j)',
@@ -131,7 +131,7 @@ const PLANS = {
       ctaStyle: 'default',
       features: [
         '0.5 vCPU, 1 GB RAM, 5 GB SSD',
-        '1 project',
+        'Unlimited projects',
         '30 builds/month',
         'Weekly backup (7 days)',
         'Community support',
@@ -153,7 +153,7 @@ const PLANS = {
       accentBorder: 'border-accent-500',
       features: [
         '8 vCPU, 16 GB RAM, 200 GB SSD',
-        '5 projects',
+        'Unlimited projects',
         'Parallel priority builds',
         'Deployment under 5 min (blue/green)',
         'Daily backup (30 days)',

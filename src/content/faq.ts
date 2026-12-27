@@ -54,7 +54,7 @@ const fr: EntreeFaq[] = [
     // sur Professional). Le citer envoyait vers une offre qui n'existe plus.
     question: 'Quelle est la difference entre les plans Gratuit, Professional et Enterprise ?',
     reponse:
-      "Le plan Gratuit est ideal pour tester avec 1 projet et des ressources limitees, sans limite de duree. Le plan Professional offre plus de puissance avec 5 projets et du load balancing. Enterprise propose une infrastructure dediee, avec des engagements negocies au contrat.",
+      "Le plan Gratuit est ideal pour tester avec des ressources limitees et autant de projets que vous voulez, sans limite de duree. Le plan Professional offre plus de puissance et du load balancing. Enterprise propose une infrastructure dediee, avec des engagements negocies au contrat.",
   },
   {
     question: 'Pourquoi les tarifs sont en FCFA ?',
@@ -107,7 +107,7 @@ const en: EntreeFaq[] = [
   {
     question: 'What is the difference between the Free, Professional and Enterprise plans?',
     reponse:
-      'The Free plan is ideal for testing, with 1 project and limited resources, and with no time limit. The Professional plan offers more power, with 5 projects and load balancing. Enterprise provides dedicated infrastructure, with commitments negotiated in the contract.',
+      'The Free plan is ideal for testing, with limited resources and as many projects as you like, and with no time limit. The Professional plan offers more power and load balancing. Enterprise provides dedicated infrastructure, with commitments negotiated in the contract.',
   },
   {
     question: 'Why are prices in FCFA?',
