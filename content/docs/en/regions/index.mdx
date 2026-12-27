@@ -14,10 +14,28 @@ A **region** determines **where** your applications run. Nubiecloud distinguishe
 
 ## Choosing a region
 
-The region is chosen when **creating a project** (**Region** field). Every application of the project runs in the chosen region.
+The region belongs to the **project**. You choose it in two places:
 
-- **Global regions** are available immediately.
-- A **custom region** can only be selected once it is **connected** (see below).
+- in [**New application**](/en/docs/applications), on the **Where to deploy?** screen, when the application creates its project;
+- in **Create a project**, with the **Region** field.
+
+Every application of the project then runs in that region. An application added to an existing project therefore goes to that project's region.
+
+- **NubieCloud regions** are available immediately.
+- A **custom region** can only be selected once it is **connected** (see below). Otherwise, the screen tells you why.
+
+> ℹ️ You don't see **Where to deploy?** in **New application**? You only have one region: there is nothing to choose.
+
+## Which resources are counted?
+
+| Region | Limit for your projects |
+|--------|-------------------------|
+| **NubieCloud** | the resources of your **plan** |
+| **Yours** | the resources of **your machine**. They are not taken from your plan |
+
+For your machine, the screen shows what is still **free** in processor, memory and disk. Nubiecloud subtracts what the system already uses.
+
+> ⚠️ Right after connecting a machine, its capacity may not have been read yet. Wait a few minutes, then try again.
 
 ## Connecting your own infrastructure
 

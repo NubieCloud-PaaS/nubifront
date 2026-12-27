@@ -14,10 +14,28 @@ Une **région** détermine **où** vos applications s'exécutent. Nubiecloud dis
 
 ## Choisir une région
 
-La région se choisit à la **création d'un projet** (champ **Région**). Toutes les applications du projet s'exécutent dans la région choisie.
+La région appartient au **projet**. Vous la choisissez à deux endroits :
 
-- Les **régions globales** sont disponibles immédiatement.
-- Une **région personnalisée** n'est sélectionnable qu'une fois **connectée** (voir ci-dessous).
+- dans [**Nouvelle application**](/docs/applications), sur l'écran **Où déployer ?**, quand l'application crée son projet ;
+- dans **Créer un projet**, avec le champ **Région**.
+
+Toutes les applications du projet s'exécutent ensuite dans cette région. Une application ajoutée à un projet existant va donc dans la région de ce projet.
+
+- Les **régions NubieCloud** sont disponibles immédiatement.
+- Une **région personnalisée** n'est sélectionnable qu'une fois **connectée** (voir ci-dessous). Sinon, l'écran vous dit pourquoi.
+
+> ℹ️ Vous ne voyez pas **Où déployer ?** dans **Nouvelle application** ? Vous n'avez qu'une région : il n'y a rien à choisir.
+
+## Quelles ressources sont comptées ?
+
+| Région | Limite pour vos projets |
+|--------|-------------------------|
+| **NubieCloud** | les ressources de votre **offre** |
+| **La vôtre** | les ressources de **votre machine**. Elles ne sont pas prises sur votre offre |
+
+Pour votre machine, l'écran affiche ce qui reste **libre** en processeur, mémoire et disque. Nubiecloud en retire ce que le système utilise déjà.
+
+> ⚠️ Juste après la connexion d'une machine, sa capacité peut ne pas être encore lue. Attendez quelques minutes, puis réessayez.
 
 ## Connecter votre propre infrastructure
 

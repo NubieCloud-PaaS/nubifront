@@ -7,6 +7,17 @@ An **application** brings together everything that makes it work: the code, the 
 
 Open **Applications**, then click **New application**.
 
+## Where will it be deployed?
+
+| You start from… | Where the application goes |
+|-----------------|----------------------------|
+| the **Applications** page | into a **new project**, created for it |
+| a **project** page | into **that project**. If it has several environments, choose yours |
+
+For a new project, the **Where to deploy?** screen offers the NubieCloud regions and your own. It only appears if you have **several regions**. See [Choosing a region](/en/docs/regions#choosing-a-region).
+
+> 💡 You are in a project but want to keep the application separate? Click **Create in a new project instead**.
+
 ## 1. Choose the source
 
 | Source | When to choose it |
@@ -29,17 +40,17 @@ Nubiecloud shows what it understood of your project. Correct what is wrong:
 - the **databases and storage** it needs, already connected;
 - the **values to fill in**: the keys only your team knows. They are encrypted;
 - what happens **on every change to the branch** (see [Automatic updates](/en/docs/applications/mises-a-jour-automatiques));
-- the **resources** needed, compared with what is left in your plan.
+- the **resources** needed, compared with what is left in your plan, in the project or on your machine.
 
 Uncertain points are grouped under **Check before deploying**. Read them, then tick **I have checked these points**.
 
-> ℹ️ **Nothing is created before you click "Deploy".** The project and the production environment are then created for you.
+> ℹ️ **Nothing is created before you click "Deploy".** If they do not exist yet, the project and the production environment are then created for you.
 
 ### Does your application store files?
 
 When Nubiecloud finds S3 storage in your code, you have three choices:
 
-- **Created by NubieCloud**: the storage is created and connected automatically (from the Professional plan);
+- **Created by NubieCloud**: the storage is created and connected automatically (from the Professional plan). The files are kept at NubieCloud, **even if the application runs on your machine**;
 - **I already have S3 storage**: give its address, the bucket name and its two keys;
 - **I'll fill in the variables myself**.
 

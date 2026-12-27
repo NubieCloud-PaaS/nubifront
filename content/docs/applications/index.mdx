@@ -7,6 +7,17 @@ Une **application** regroupe tout ce qui la fait fonctionner : le code, les base
 
 Ouvrez **Applications**, puis cliquez sur **Nouvelle application**.
 
+## Où sera-t-elle déployée ?
+
+| Vous partez… | Où va l'application |
+|--------------|---------------------|
+| de la page **Applications** | dans un **nouveau projet**, créé pour elle |
+| de la page d'un **projet** | dans **ce projet**. S'il a plusieurs environnements, choisissez le vôtre |
+
+Pour un nouveau projet, l'écran **Où déployer ?** propose les régions NubieCloud et les vôtres. Il n'apparaît que si vous avez **plusieurs régions**. Voir [Choisir une région](/docs/regions#choisir-une-région).
+
+> 💡 Vous êtes dans un projet, mais vous voulez séparer l'application ? Cliquez sur **Créer plutôt dans un nouveau projet**.
+
 ## 1. Choisir la source
 
 | Source | Quand la choisir |
@@ -29,17 +40,17 @@ Nubiecloud affiche ce qu'il a compris de votre projet. Corrigez ce qui ne va pas
 - les **bases et le stockage** dont elle a besoin, déjà reliés ;
 - les **valeurs à renseigner** : les clés que seule votre équipe connaît. Elles sont chiffrées ;
 - ce qui se passe **à chaque modification de la branche** (voir [Mises à jour automatiques](/docs/applications/mises-a-jour-automatiques)) ;
-- les **ressources** nécessaires, comparées à ce qu'il reste dans votre offre.
+- les **ressources** nécessaires, comparées à ce qu'il reste dans votre offre, dans le projet ou sur votre machine.
 
 Les points incertains sont regroupés sous **À vérifier avant de déployer**. Relisez-les, puis cochez **J'ai vérifié ces points**.
 
-> ℹ️ **Rien n'est créé avant votre clic sur « Déployer ».** Le projet et l'environnement de production sont ensuite créés pour vous.
+> ℹ️ **Rien n'est créé avant votre clic sur « Déployer ».** S'ils n'existent pas encore, le projet et l'environnement de production sont ensuite créés pour vous.
 
 ### Votre application enregistre des fichiers ?
 
 Quand Nubiecloud repère un stockage S3 dans votre code, vous avez trois choix :
 
-- **Créé par NubieCloud** : le stockage est créé et relié tout seul (à partir de l'offre Professionnel) ;
+- **Créé par NubieCloud** : le stockage est créé et relié tout seul (à partir de l'offre Professionnel). Les fichiers sont gardés chez NubieCloud, **même si l'application tourne sur votre machine** ;
 - **J'ai déjà un stockage S3** : donnez son adresse, le nom du bucket et ses deux clés ;
 - **Je remplis les variables moi-même**.
 

@@ -21,7 +21,7 @@ description: Attach your own server as a Nubiecloud custom region — creation, 
    - installs the required components (Helm, ingress, certificates, isolation, monitoring),
    - **notifies Nubiecloud automatically** once ready,
    - then **self-destructs** (the script contains temporary secrets).
-4. **Verify.** The region moves to the **Connected** status in the console. It becomes selectable when creating projects.
+4. **Verify.** The region moves to the **Connected** status in the console. You can then deploy to it.
 
 ## If the automatic attachment fails
 
@@ -40,7 +40,7 @@ A **manual mode** is offered as a fallback: the console asks you to fill in your
 
 ## Deploying in your region
 
-Once the region is **connected**, choose it when **creating a project**: every application of that project will run on **your** infrastructure.
+Once the region is **connected**, choose it in **New application** (**Where to deploy?** screen) or when **creating a project**: every application of that project will run on **your** infrastructure.
 
 ## See also
 
